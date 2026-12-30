@@ -204,7 +204,9 @@ footer{text-align:center;color:var(--muted);padding:24px 12px 34px;font-size:.92
         <option>আমার মতো লক্ষ্মী মানুষ আর কোথায় পাবেন?</option>
         <option>ঈদের শপিং করে পকেট এখন মরুভূমি।</option>
         <option>সালামি না দিলে পুরোনো ছবি ফাঁস হতে পারে 😏</option>
+        <option value="custom">নিজে লিখি</option>
       </select>
+      <input class="more" type="text" id="customReason" maxlength="100" placeholder="আপনার নিজের কারণ লিখুন..." aria-label="নিজের কারণ" hidden>
     </div>
     <div class="field">
       <label for="number">বিকাশ বা নগদ নম্বর (ঐচ্ছিক)</label>
@@ -420,7 +422,7 @@ function salamiData(){
     sender: $('#sender').value.trim(),
     receiver: $('#receiver').value.trim(),
     relation: $('#relation').value,
-    reason: $('#reason').value,
+    reason: $('#reason').value === 'custom' ? $('#customReason').value.trim() : $('#reason').value,
     wallet: $('#wallet').value,
     number: valid ? digits : '',
     badNumber: digits !== '' && !valid,
@@ -430,6 +432,7 @@ function salamiData(){
 function renderSalami(){
   const d = salamiData();
   $('#custom').hidden = checked('amt') !== 'custom';
+  $('#customReason').hidden = $('#reason').value !== 'custom';
   $('#cTo').textContent = `প্রিয় ${d.relation}${d.receiver ? ' ' + d.receiver : ''},`;
   $('#cAmount').textContent = '৳\u00a0' + d.amount;
   $('#cReason').textContent = d.reason;
@@ -447,6 +450,7 @@ function salamiReady(){
   let target, msg;
   if (!d.sender) { target = $('#sender'); msg = 'আগে আপনার নাম লিখুন।'; }
   else if (d.amount === '???') { target = $('#custom'); msg = 'টাকার পরিমাণ লিখুন।'; }
+  else if (!d.reason) { target = $('#customReason'); msg = 'সালামি দেওয়ার কারণটি লিখুন।'; }
   else if (d.badNumber) { target = $('#number'); msg = 'নম্বরটি ঠিক করুন, অথবা ফাঁকা রাখুন।'; $('#numError').hidden = false; }
   if (!target) return d;
   toast(msg); target.focus();
