@@ -1,0 +1,1495 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>ঈদ ফান হাব | সালামি কার্ড, ঈদ ভাইব চেক ও চাঁদ রাত স্পিনার</title>
+    <meta
+      name="description"
+      content="সালামি চাওয়ার কার্ড বানান, ঈদ ভাইব চেক করুন আর চাঁদ রাতে চাকা ঘোরান।"
+    />
+    <meta property="og:title" content="ঈদ ফান হাব 🌙" />
+    <meta
+      property="og:description"
+      content="সালামি কার্ড, ঈদ ভাইব চেক আর চাঁদ রাত স্পিনার, সব এক জায়গায়!"
+    />
+    <meta name="theme-color" content="#0b4a3a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🌙</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+      defer
+    ></script>
+    <style>
+      :root {
+        --cream: #fdf6e9;
+        --paper: #fffdf7;
+        --emerald: #0b4a3a;
+        --leaf: #16795c;
+        --gold: #e3ac3f;
+        --gold-soft: #f6dc9b;
+        --rose: #f4b9c4;
+        --ink: #22332d;
+        --muted: #5d6f68;
+        --line: #e9dcc0;
+        --display: "Baloo Da 2", "Hind Siliguri", sans-serif;
+        --body: "Hind Siliguri", "Noto Sans Bengali", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: var(--body);
+        background: var(--cream);
+        color: var(--ink);
+        line-height: 1.55;
+        min-height: 100vh;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+
+      /* ---------- Header: চাঁদ রাতের আকাশ ---------- */
+      header {
+        background: var(--emerald);
+        color: var(--paper);
+        text-align: center;
+        padding: 30px 16px 62px;
+        position: relative;
+        overflow: hidden;
+      }
+      header h1 {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: clamp(2rem, 9vw, 3rem);
+        line-height: 1.3;
+        color: var(--gold-soft);
+        position: relative;
+      }
+      header p {
+        opacity: 0.9;
+        position: relative;
+      }
+      .moon {
+        width: 58px;
+        height: 58px;
+        margin: 0 auto 4px;
+        display: block;
+        position: relative;
+      }
+      .star {
+        position: absolute;
+        color: var(--gold-soft);
+        animation: twinkle 2.8s ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        50% {
+          opacity: 0.25;
+        }
+      }
+      .scallop {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 18px;
+        background: radial-gradient(
+            circle at 14px 18px,
+            var(--cream) 14px,
+            transparent 15px
+          )
+          repeat-x;
+        background-size: 28px 18px;
+      }
+
+      /* ---------- Tabs ---------- */
+      .tabs {
+        position: sticky;
+        top: 8px;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        max-width: 520px;
+        margin: -32px auto 0;
+        width: calc(100% - 24px);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 5px;
+        box-shadow: 0 10px 26px rgba(11, 74, 58, 0.16);
+      }
+      .tab {
+        border: 0;
+        background: transparent;
+        border-radius: 17px;
+        padding: 8px 4px;
+        font-weight: 600;
+        font-size: 0.86rem;
+        line-height: 1.3;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      .tab span {
+        display: block;
+        font-size: 1.35rem;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--emerald);
+        color: var(--gold-soft);
+      }
+
+      main {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 22px 14px 10px;
+      }
+      .panel {
+        animation: show 0.35s ease;
+      }
+      @keyframes show {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      h2 {
+        font-family: var(--display);
+        color: var(--emerald);
+        font-size: 1.45rem;
+        line-height: 1.35;
+        text-align: center;
+      }
+      .sub {
+        text-align: center;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+
+      .box {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 18px;
+      }
+      label,
+      legend {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      input[type="text"],
+      input[type="tel"],
+      select {
+        width: 100%;
+        border: 1.5px solid var(--line);
+        background: #fff;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 1rem;
+      }
+      input:focus,
+      select:focus {
+        border-color: var(--leaf);
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+      .row select {
+        width: auto;
+        flex: 0 0 auto;
+      }
+      .more {
+        margin-top: 8px;
+      }
+      fieldset {
+        border: 0;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .chips label {
+        position: relative;
+        margin: 0;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .chips input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .chips span {
+        display: block;
+        border: 1.5px solid var(--line);
+        background: #fff;
+        border-radius: 99px;
+        padding: 7px 14px;
+        transition: 0.2s;
+      }
+      .chips input:checked + span {
+        background: var(--emerald);
+        border-color: var(--emerald);
+        color: #fff;
+      }
+      .chips input:focus-visible + span {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .btn {
+        width: 100%;
+        border: 0;
+        border-radius: 14px;
+        padding: 13px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        transition: transform 0.15s;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      .primary {
+        background: var(--emerald);
+        color: var(--gold-soft);
+      }
+      .gold {
+        background: var(--gold);
+        color: #3a2a05;
+      }
+      .ghost {
+        background: var(--paper);
+        border: 2px solid var(--emerald);
+        color: var(--emerald);
+      }
+      .actions {
+        display: grid;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .error {
+        color: #a3263a;
+        font-weight: 600;
+        margin-top: 4px;
+      }
+
+      /* ---------- ডাউনলোডযোগ্য কার্ড ----------
+   html2canvas-এর জন্য: letter-spacing, filter, conic-gradient ব্যবহার করা হয়নি */
+      .card-wrap {
+        max-width: 380px;
+        margin: 20px auto 0;
+      }
+      .card {
+        --bg: #0b4a3a;
+        --edge: #e3ac3f;
+        --text: #fffaf0;
+        --accent: #f6dc9b;
+        --panel: #12604b;
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 26px;
+        padding: 10px;
+        text-align: center;
+      }
+      .card.pink {
+        --bg: #fbdde3;
+        --edge: #c2587a;
+        --text: #4d1f31;
+        --accent: #9d2f56;
+        --panel: #fff0f3;
+      }
+      .card.gold-t {
+        --bg: #f6dc9b;
+        --edge: #8a5a0b;
+        --text: #3d2a05;
+        --accent: #6d4300;
+        --panel: #fdeec4;
+      }
+      .arch {
+        border: 2px solid var(--edge);
+        border-radius: 180px 180px 18px 18px;
+        padding: 28px 16px 14px;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+      }
+      .crescent {
+        width: 44px;
+        height: 44px;
+        margin: 0 auto;
+        position: relative;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .crescent span {
+        position: absolute;
+        left: 13px;
+        top: -5px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--bg);
+      }
+      .card .title {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.9rem;
+        line-height: 1.5;
+        color: var(--accent);
+      }
+      .card .to {
+        font-size: 1.15rem;
+        font-weight: 600;
+      }
+      .card .amount {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 3.2rem;
+        line-height: 1.5;
+        color: var(--accent);
+      }
+      .card .reason {
+        background: var(--panel);
+        border-radius: 14px;
+        padding: 10px 12px;
+        font-size: 1.02rem;
+        margin: 4px 0 10px;
+      }
+      .card .pay {
+        border: 1.5px dashed var(--edge);
+        border-radius: 12px;
+        padding: 6px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .card .from {
+        font-size: 1.05rem;
+      }
+      .card .credit {
+        font-size: 0.78rem;
+        margin-top: 12px;
+        padding-top: 8px;
+        border-top: 1px solid var(--edge);
+      }
+
+      /* ---------- কুইজ ---------- */
+      .q {
+        margin-bottom: 18px;
+      }
+      .emoji-big {
+        font-size: 3.6rem;
+        line-height: 1.4;
+      }
+      .meter {
+        text-align: left;
+        margin: 8px 0;
+        font-size: 0.95rem;
+      }
+      .meter div:first-child {
+        display: flex;
+        justify-content: space-between;
+      }
+      .track {
+        height: 9px;
+        background: var(--panel);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 9px;
+        background: var(--edge);
+        border-radius: 9px;
+      }
+
+      /* ---------- স্পিনার ---------- */
+      .switch {
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+      .wheel-area {
+        position: relative;
+        width: min(100%, 360px);
+        margin: 0 auto 16px;
+        padding-top: 14px;
+      }
+      .wheel-ring {
+        border: 9px solid var(--emerald);
+        border-radius: 50%;
+        aspect-ratio: 1;
+        overflow: hidden;
+        box-shadow:
+          0 0 0 4px var(--gold),
+          0 14px 30px rgba(11, 74, 58, 0.22);
+      }
+      #wheel {
+        width: 100%;
+        height: 100%;
+        display: block;
+        transition: transform 4.6s cubic-bezier(0.12, 0.72, 0.08, 1);
+      }
+      .pointer {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        width: 0;
+        height: 0;
+        border-left: 16px solid transparent;
+        border-right: 16px solid transparent;
+        border-top: 34px solid var(--gold);
+      }
+      .hub {
+        position: absolute;
+        left: 50%;
+        top: calc(50% + 7px);
+        transform: translate(-50%, -50%);
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--emerald);
+        border: 4px solid var(--gold);
+        display: grid;
+        place-items: center;
+        font-size: 1.7rem;
+      }
+
+      /* ---------- পপআপ, টোস্ট, ফুটার ---------- */
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 32, 25, 0.72);
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        z-index: 50;
+      }
+      .modal {
+        background: var(--paper);
+        border-radius: 24px;
+        padding: 22px;
+        width: 100%;
+        max-width: 360px;
+        max-height: 92vh;
+        overflow: auto;
+        text-align: center;
+        animation: pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1);
+      }
+      @keyframes pop {
+        from {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+      }
+      .modal img {
+        max-width: 100%;
+        max-height: 52vh;
+        border-radius: 14px;
+        margin: 8px 0;
+      }
+      .modal .actions {
+        margin-top: 10px;
+      }
+      #confetti {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 60;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: 22px;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: #fff;
+        padding: 10px 18px;
+        border-radius: 14px;
+        z-index: 70;
+        width: max-content;
+        max-width: 90vw;
+        text-align: center;
+      }
+      footer {
+        text-align: center;
+        color: var(--muted);
+        padding: 24px 12px 34px;
+        font-size: 0.92rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="star" style="left: 9%; top: 26px">✦</span>
+      <span class="star" style="right: 12%; top: 46px; animation-delay: 0.9s"
+        >✦</span
+      >
+      <span class="star" style="left: 18%; top: 96px; animation-delay: 1.7s"
+        >✧</span
+      >
+      <span class="star" style="right: 22%; top: 14px; animation-delay: 2.2s"
+        >✧</span
+      >
+      <svg class="moon" viewBox="0 0 64 64" aria-hidden="true">
+        <path fill="#f6dc9b" d="M40 4a29 29 0 1 0 20 44A24 24 0 0 1 40 4z" />
+      </svg>
+      <h1>ঈদ ফান হাব</h1>
+      <p>সালামি চান, ভাইব চেক করুন, চাকা ঘোরান!</p>
+      <div class="scallop"></div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="ফিচার বাছাই করুন">
+      <button
+        class="tab"
+        role="tab"
+        id="t1"
+        aria-controls="p1"
+        aria-selected="true"
+      >
+        <span aria-hidden="true">💌</span>সালামি কার্ড
+      </button>
+      <button
+        class="tab"
+        role="tab"
+        id="t2"
+        aria-controls="p2"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span aria-hidden="true">✨</span>ঈদ ভাইব
+      </button>
+      <button
+        class="tab"
+        role="tab"
+        id="t3"
+        aria-controls="p3"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span aria-hidden="true">🎡</span>চাঁদ রাত
+      </button>
+    </nav>
+
+    <main>
+      <!-- ========== ট্যাব ১: সালামি ========== -->
+      <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+        <h2>সালামি রিকোয়েস্ট কার্ড</h2>
+        <p class="sub">ভদ্রভাবে চাইলে কেউ না করতে পারে না 😌</p>
+
+        <form class="box" id="salamiForm" onsubmit="return false;">
+          <div class="field">
+            <label for="sender">আপনার নাম</label>
+            <input
+              type="text"
+              id="sender"
+              maxlength="30"
+              placeholder="যেমন: নুসরাত"
+              autocomplete="name"
+            />
+          </div>
+          <div class="field">
+            <label for="relation">কার কাছে চাইছেন?</label>
+            <select id="relation">
+              <option>বড় ভাই</option>
+              <option>আপু</option>
+              <option>দুলাভাই</option>
+              <option>ভাবি</option>
+              <option>বন্ধু</option>
+              <option>মামা</option>
+              <option>চাচ্চু</option>
+              <option>খালামণি</option>
+              <option>আব্বু</option>
+              <option>আম্মু</option>
+              <option>বস</option>
+            </select>
+            <input
+              class="more"
+              type="text"
+              id="receiver"
+              maxlength="30"
+              placeholder="তার নাম (না দিলেও চলবে)"
+              aria-label="প্রাপকের নাম"
+            />
+          </div>
+          <fieldset class="field">
+            <legend>কত টাকা?</legend>
+            <div class="chips">
+              <label
+                ><input type="radio" name="amt" value="500" checked /><span
+                  >৳ ৫০০</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="amt" value="1000" /><span
+                  >৳ ১,০০০</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="amt" value="2000" /><span
+                  >৳ ২,০০০</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="amt" value="custom" /><span
+                  >নিজে লিখি</span
+                ></label
+              >
+            </div>
+            <input
+              class="more"
+              type="text"
+              id="custom"
+              inputmode="numeric"
+              maxlength="7"
+              placeholder="টাকার পরিমাণ লিখুন"
+              aria-label="টাকার পরিমাণ"
+              hidden
+            />
+          </fieldset>
+          <div class="field">
+            <label for="reason">কেন দিতে হবে?</label>
+            <select id="reason">
+              <option>পড়াশোনার চাপ বেশি, মন ভালো করতে সালামি লাগবে।</option>
+              <option>এবার তো ভালোই বোনাস পেয়েছেন!</option>
+              <option>
+                ডায়েটে আছি তাই বিরিয়ানি খাওয়াবো না, টাকাটাই দিন।
+              </option>
+              <option>গত ঈদের সালামি এখনো বকেয়া আছে।</option>
+              <option>আপনাকে সালাম করতে গিয়ে কোমরে ব্যথা হয়ে গেছে।</option>
+              <option>আমার মতো লক্ষ্মী মানুষ আর কোথায় পাবেন?</option>
+              <option>ঈদের শপিং করে পকেট এখন মরুভূমি।</option>
+              <option>সালামি না দিলে পুরোনো ছবি ফাঁস হতে পারে 😏</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="number">বিকাশ বা নগদ নম্বর (ঐচ্ছিক)</label>
+            <div class="row">
+              <select id="wallet" aria-label="ওয়ালেট">
+                <option>বিকাশ</option>
+                <option>নগদ</option>
+              </select>
+              <input
+                type="tel"
+                id="number"
+                maxlength="14"
+                placeholder="01XXXXXXXXX"
+              />
+            </div>
+            <p class="error" id="numError" hidden>
+              ১১ ডিজিটের নম্বর দিন, যা 01 দিয়ে শুরু।
+            </p>
+          </div>
+          <fieldset>
+            <legend>কার্ডের থিম</legend>
+            <div class="chips">
+              <label
+                ><input type="radio" name="theme" value="" checked /><span
+                  >🟢 রয়্যাল গ্রিন</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="theme" value="pink" /><span
+                  >🌸 প্যাস্টেল পিংক</span
+                ></label
+              >
+              <label
+                ><input type="radio" name="theme" value="gold-t" /><span
+                  >🟡 ওয়ার্ম গোল্ড</span
+                ></label
+              >
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="card-wrap">
+          <div class="card" id="salamiCard">
+            <div class="arch">
+              <div class="crescent" aria-hidden="true"><span></span></div>
+              <div class="title">ঈদ মোবারক!</div>
+              <div class="to" id="cTo"></div>
+              <p>আমার সালামিটা কিন্তু পাওনা আছে</p>
+              <div class="amount" id="cAmount"></div>
+              <div class="reason" id="cReason"></div>
+              <div class="pay" id="cPay" hidden></div>
+              <div class="from" id="cFrom"></div>
+              <div class="credit">
+                Made with ❤️ via Eid Fun Hub<span class="site"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="dlSalami">
+            কার্ড ডাউনলোড করুন (PNG)
+          </button>
+          <button class="btn ghost" id="copyMsg">মেসেজ কপি করুন</button>
+        </div>
+      </section>
+
+      <!-- ========== ট্যাব ২: ভাইব চেক ========== -->
+      <section
+        class="panel"
+        id="p2"
+        role="tabpanel"
+        aria-labelledby="t2"
+        hidden
+      >
+        <h2>ঈদ ভাইব চেক</h2>
+        <p class="sub">৪টা প্রশ্ন, আর আপনার আসল রূপ ফাঁস!</p>
+        <form class="box" id="quiz" onsubmit="return false;">
+          <div class="field">
+            <label for="qname">আপনার নাম (ঐচ্ছিক)</label>
+            <input
+              type="text"
+              id="qname"
+              maxlength="30"
+              placeholder="কার্ডে দেখাবে"
+            />
+          </div>
+          <div id="questions"></div>
+          <p class="error" id="quizError" role="alert" hidden></p>
+          <button type="button" class="btn primary" id="seeVibe">
+            আমার ঈদ ভাইব দেখুন
+          </button>
+        </form>
+
+        <div id="result" hidden>
+          <div class="card-wrap">
+            <div class="card" id="vibeCard">
+              <div class="arch">
+                <p id="vName"></p>
+                <div class="emoji-big" id="vEmoji"></div>
+                <div class="title" id="vTitle"></div>
+                <div class="reason" id="vDesc"></div>
+                <div id="vMeters"></div>
+                <div class="credit">
+                  Made with ❤️ via Eid Fun Hub<span class="site"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="dlVibe">
+              ভাইব কার্ড ডাউনলোড করুন (PNG)
+            </button>
+            <button class="btn ghost" id="retry">আবার খেলুন</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ট্যাব ৩: স্পিনার ========== -->
+      <section
+        class="panel"
+        id="p3"
+        role="tabpanel"
+        aria-labelledby="t3"
+        hidden
+      >
+        <h2>চাঁদ রাত স্পিনার</h2>
+        <p class="sub">সিদ্ধান্ত নিতে পারছেন না? চাকাই ঠিক করুক!</p>
+        <div class="chips switch" role="radiogroup" aria-label="চাকার ধরন">
+          <label
+            ><input type="radio" name="mode" value="color" checked /><span
+              >👗 ড্রেসের কালার</span
+            ></label
+          >
+          <label
+            ><input type="radio" name="mode" value="plan" /><span
+              >🎉 ঈদের প্ল্যান</span
+            ></label
+          >
+        </div>
+        <div class="wheel-area">
+          <div class="pointer"></div>
+          <div class="wheel-ring">
+            <canvas
+              id="wheel"
+              width="720"
+              height="720"
+              role="img"
+              aria-label="ঘূর্ণায়মান চাকা"
+            ></canvas>
+          </div>
+          <div class="hub" aria-hidden="true">🌙</div>
+        </div>
+        <button class="btn gold" id="spin">স্পিন করুন!</button>
+      </section>
+    </main>
+
+    <footer>ঈদের আনন্দ ছড়িয়ে দিন 🌙<br />বানানো হয়েছে ভালোবাসা দিয়ে</footer>
+
+    <div class="overlay" id="overlay" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mTitle"
+      >
+        <div class="emoji-big" id="mEmoji"></div>
+        <h2 id="mTitle"></h2>
+        <p id="mText"></p>
+        <img id="mImg" alt="আপনার বানানো কার্ড" hidden />
+        <div class="actions">
+          <button class="btn gold" id="mShare" hidden>শেয়ার করুন</button>
+          <button class="btn primary" id="mClose">ঠিক আছে</button>
+        </div>
+      </div>
+    </div>
+    <canvas id="confetti" aria-hidden="true"></canvas>
+    <div id="toast" role="status" hidden></div>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const bn = (v) => String(v).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+      const en = (v) =>
+        String(v).replace(/[০-৯]/g, (d) => "০১২৩৪৫৬৭৮৯".indexOf(d));
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const checked = (name) => $(`input[name="${name}"]:checked`).value;
+
+      /* কার্ডে সাইটের ঠিকানা নিজে থেকেই বসবে (হোস্ট করার পর), যাতে বন্ধুরা খুঁজে পায় */
+      const isWeb =
+        location.protocol.startsWith("http") &&
+        !/^(localhost|127\.)/.test(location.hostname);
+      const siteUrl = isWeb
+        ? location.origin + location.pathname.replace(/index\.html$/, "")
+        : "";
+      $$(".site").forEach((el) => {
+        if (siteUrl)
+          el.textContent =
+            " | " + siteUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
+      });
+
+      /* ---------- ট্যাব ---------- */
+      const tabs = $$(".tab");
+      function selectTab(tab) {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute("aria-selected", on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        });
+      }
+      tabs.forEach((t, i) => {
+        t.onclick = () => selectTab(t);
+        t.onkeydown = (e) => {
+          const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (!step) return;
+          const next = tabs[(i + step + tabs.length) % tabs.length];
+          selectTab(next);
+          next.focus();
+        };
+      });
+
+      /* ---------- টোস্ট ও পপআপ ---------- */
+      let toastTimer;
+      function toast(msg) {
+        const t = $("#toast");
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => (t.hidden = true), 3000);
+      }
+      let lastFocus, shareFile, imgUrl;
+      function openModal({
+        emoji = "",
+        title,
+        text = "",
+        img = "",
+        file = null,
+      }) {
+        lastFocus = document.activeElement;
+        $("#mEmoji").textContent = emoji;
+        $("#mEmoji").hidden = !emoji;
+        $("#mTitle").textContent = title;
+        $("#mText").textContent = text;
+        $("#mImg").hidden = !img;
+        if (img) $("#mImg").src = img;
+        shareFile = file;
+        $("#mShare").hidden = !(
+          file &&
+          navigator.canShare &&
+          navigator.canShare({ files: [file] })
+        );
+        $("#overlay").hidden = false;
+        $("#mClose").focus();
+      }
+      function closeModal() {
+        $("#overlay").hidden = true;
+        lastFocus && lastFocus.focus();
+      }
+      $("#mClose").onclick = closeModal;
+      $("#overlay").onclick = (e) => {
+        if (e.target.id === "overlay") closeModal();
+      };
+      addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !$("#overlay").hidden) closeModal();
+      });
+      $("#mShare").onclick = () =>
+        navigator
+          .share({ files: [shareFile], text: "ঈদ মোবারক! 🌙 " + siteUrl })
+          .catch(() => {});
+
+      /* ---------- PNG ডাউনলোড ---------- */
+      async function downloadCard(card, filename, btn) {
+        if (!window.html2canvas)
+          return toast(
+            "ডাউনলোড টুল লোড হয়নি। ইন্টারনেট দেখে পেজটি রিফ্রেশ করুন।",
+          );
+        const label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = "কার্ড তৈরি হচ্ছে...";
+        try {
+          await document.fonts.ready;
+          const canvas = await html2canvas(card, {
+            scale: 1080 / card.offsetWidth, // সব ফোনেই ১০৮০px চওড়া ছবি
+            backgroundColor: null,
+            logging: false,
+          });
+          const blob = await new Promise((res) =>
+            canvas.toBlob(res, "image/png"),
+          );
+          if (!blob) throw new Error("empty image");
+          if (imgUrl) URL.revokeObjectURL(imgUrl);
+          imgUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = imgUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          openModal({
+            title: "কার্ড তৈরি!",
+            text: "ডাউনলোড না হলে ছবিটি চেপে ধরে সেভ করুন।",
+            img: imgUrl,
+            file: new File([blob], filename, { type: "image/png" }),
+          });
+        } catch (err) {
+          console.error(err);
+          toast("কার্ড বানানো যায়নি। আবার চেষ্টা করুন।");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = label;
+        }
+      }
+
+      /* ========== সালামি ========== */
+      function salamiData() {
+        const amtChoice = checked("amt");
+        const raw =
+          amtChoice === "custom"
+            ? en($("#custom").value).replace(/\D/g, "")
+            : amtChoice;
+        const amount =
+          Number(raw) > 0 ? bn(Number(raw).toLocaleString("en-IN")) : "???";
+        const digits = en($("#number").value)
+          .replace(/[\s-]/g, "")
+          .replace(/^\+?88/, "");
+        const valid = /^01\d{9}$/.test(digits);
+        return {
+          sender: $("#sender").value.trim(),
+          receiver: $("#receiver").value.trim(),
+          relation: $("#relation").value,
+          reason: $("#reason").value,
+          wallet: $("#wallet").value,
+          number: valid ? digits : "",
+          badNumber: digits !== "" && !valid,
+          amount,
+        };
+      }
+      function renderSalami() {
+        const d = salamiData();
+        $("#custom").hidden = checked("amt") !== "custom";
+        $("#cTo").textContent =
+          `প্রিয় ${d.relation}${d.receiver ? " " + d.receiver : ""},`;
+        $("#cAmount").textContent = "৳ " + d.amount;
+        $("#cReason").textContent = d.reason;
+        $("#cPay").hidden = !d.number;
+        $("#cPay").textContent = `${d.wallet}: ${d.number}`;
+        $("#cFrom").textContent =
+          `ইতি, আপনার আদরের ${d.sender || "(আপনার নাম)"}`;
+        $("#salamiCard").className = "card " + checked("theme");
+      }
+      $("#salamiForm").addEventListener("input", () => {
+        $("#numError").hidden = true;
+        renderSalami();
+      });
+      $("#salamiForm").addEventListener("change", renderSalami);
+      $("#number").addEventListener(
+        "blur",
+        () => ($("#numError").hidden = !salamiData().badNumber),
+      );
+
+      function salamiReady() {
+        const d = salamiData();
+        let target, msg;
+        if (!d.sender) {
+          target = $("#sender");
+          msg = "আগে আপনার নাম লিখুন।";
+        } else if (d.amount === "???") {
+          target = $("#custom");
+          msg = "টাকার পরিমাণ লিখুন।";
+        } else if (d.badNumber) {
+          target = $("#number");
+          msg = "নম্বরটি ঠিক করুন, অথবা ফাঁকা রাখুন।";
+          $("#numError").hidden = false;
+        }
+        if (!target) return d;
+        toast(msg);
+        target.focus();
+        return null;
+      }
+      $("#dlSalami").onclick = (e) => {
+        if (salamiReady())
+          downloadCard(
+            $("#salamiCard"),
+            "eid-salami-card.png",
+            e.currentTarget,
+          );
+      };
+
+      async function copyText(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = 0;
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          ta.remove();
+          return ok;
+        }
+      }
+      $("#copyMsg").onclick = async () => {
+        const d = salamiReady();
+        if (!d) return;
+        const msg = [
+          "🌙 ঈদ মোবারক! 🌙",
+          "",
+          `প্রিয় ${d.relation}${d.receiver ? " " + d.receiver : ""},`,
+          `আমার ৳${d.amount} সালামি কিন্তু পাওনা আছে 😁`,
+          `কারণ: ${d.reason}`,
+          d.number ? `\n💸 ${d.wallet}: ${d.number}` : "",
+          `\nইতি, আপনার আদরের ${d.sender}`,
+          siteUrl ? `\nআপনিও সালামি কার্ড বানান: ${siteUrl}` : "",
+        ]
+          .filter((line, i) => line || i === 1)
+          .join("\n");
+        toast(
+          (await copyText(msg))
+            ? "মেসেজ কপি হয়েছে! এবার পেস্ট করে পাঠিয়ে দিন।"
+            : "কপি হয়নি। আবার চেষ্টা করুন।",
+        );
+      };
+
+      /* ========== ভাইব চেক ========== */
+      const VIBES = {
+        collector: {
+          emoji: "🤑",
+          title: "১০০% প্রফেশনাল সালামি কালেক্টর",
+          desc: "সালাম আপনার পেশা, সালামি আপনার বেতন। আত্মীয়রা আপনাকে দেখলেই পকেট চেপে ধরে।",
+          stats: [
+            ["সালামি শক্তি", 99],
+            ["ঘুম", 20],
+            ["ভোজন", 60],
+          ],
+        },
+        sleeper: {
+          emoji: "😴",
+          title: "ঘুমন্ত ঈদ এনজয়ার",
+          desc: "আপনার ঈদ শুরু হয় বিকেল চারটায়। নামাজের পর সেই যে ঘুম, উঠে দেখেন বাসি ঈদ।",
+          stats: [
+            ["সালামি শক্তি", 35],
+            ["ঘুম", 100],
+            ["ভোজন", 55],
+          ],
+        },
+        foodie: {
+          emoji: "🍛",
+          title: "দাওয়াত এক্সপ্রেস",
+          desc: 'এক দিনে সাতটা বাসা, আর প্রতিটাতেই "আরেকটু নিই"। আপনার পেট একটা জাতীয় সম্পদ।',
+          stats: [
+            ["সালামি শক্তি", 50],
+            ["ঘুম", 45],
+            ["ভোজন", 100],
+          ],
+        },
+        fashion: {
+          emoji: "📸",
+          title: "ঈদের ফ্যাশন আইকন",
+          desc: "ড্রেস একটা, ছবি তিনশো। ক্যাপশন ভাবতে ভাবতেই অর্ধেক ঈদ শেষ।",
+          stats: [
+            ["সালামি শক্তি", 65],
+            ["ঘুম", 15],
+            ["স্টাইল", 100],
+          ],
+        },
+        giver: {
+          emoji: "🏦",
+          title: "চলমান সালামি ব্যাংক",
+          desc: "বড় হওয়ার শাস্তি ভোগ করছেন। ছোটরা আপনাকে ভালোবাসে, মানিব্যাগ কাঁদে।",
+          stats: [
+            ["দানশীলতা", 100],
+            ["ঘুম", 40],
+            ["ব্যালেন্স", 5],
+          ],
+        },
+      };
+      const QUESTIONS = [
+        [
+          "ঈদের সকালের নাশতা?",
+          [
+            ["সেমাই, অবশ্যই 🍮", "fashion"],
+            ["ভুনা খিচুড়ি 🍛", "foodie"],
+            ["ঘুম থেকেই উঠিনি 🛌", "sleeper"],
+          ],
+        ],
+        [
+          "ঈদের আউটফিট?",
+          [
+            ["পাঞ্জাবি বা শাড়ি, ফুল সাজ ✨", "fashion"],
+            ["পুরোনো টি-শার্ট আর ঘুম 😴", "sleeper"],
+            ["যেটাতে পকেট বড় 👛", "collector"],
+          ],
+        ],
+        [
+          "সালামি প্ল্যান?",
+          [
+            ["শুধু নেব 😎", "collector"],
+            ["দিতে দিতে শেষ 🥲", "giver"],
+            ["সালামি পরে, আগে খাবার 🍗", "foodie"],
+          ],
+        ],
+        [
+          "দুপুরের পর আপনি কোথায়?",
+          [
+            ["আত্মীয়দের বাসায় দাওয়াতে 🏠", "foodie"],
+            ["বিছানায় 🛏️", "sleeper"],
+            ["বন্ধুদের সাথে ছবি তুলছি 🤳", "fashion"],
+            ["ছোটদের ভিড়ে ঘেরাও হয়ে আছি 🧒", "giver"],
+          ],
+        ],
+      ];
+      QUESTIONS.forEach(([q, opts], i) => {
+        const fs = document.createElement("fieldset");
+        fs.className = "q";
+        fs.innerHTML = `<legend>${bn(i + 1)}. ${q}</legend><div class="chips">${opts
+          .map(
+            ([t, v]) =>
+              `<label><input type="radio" name="q${i}" value="${v}"><span>${t}</span></label>`,
+          )
+          .join("")}</div>`;
+        $("#questions").appendChild(fs);
+      });
+
+      $("#seeVibe").onclick = () => {
+        const answers = QUESTIONS.map((_, i) =>
+          $(`input[name="q${i}"]:checked`),
+        );
+        const missing = answers.findIndex((a) => !a);
+        const err = $("#quizError");
+        if (missing > -1) {
+          err.textContent = `${bn(missing + 1)} নম্বর প্রশ্নের উত্তর দিন।`;
+          err.hidden = false;
+          $(`input[name="q${missing}"]`).focus();
+          return;
+        }
+        err.hidden = true;
+        const score = {};
+        // সালামি প্ল্যানের উত্তরকে একটু বেশি ওজন দেওয়া হয়েছে
+        answers.forEach(
+          (a, i) =>
+            (score[a.value] = (score[a.value] || 0) + (i === 2 ? 1.5 : 1)),
+        );
+        const v =
+          VIBES[Object.keys(score).sort((a, b) => score[b] - score[a])[0]];
+        const name = $("#qname").value.trim();
+        $("#vName").textContent = name ? `${name}-এর ঈদ ভাইব` : "আমার ঈদ ভাইব";
+        $("#vEmoji").textContent = v.emoji;
+        $("#vTitle").textContent = v.title;
+        $("#vDesc").textContent = v.desc;
+        $("#vMeters").innerHTML = v.stats
+          .map(
+            ([label, n]) =>
+              `<div class="meter"><div><span>${label}</span><span>${bn(n)}%</span></div><div class="track"><div class="fill" style="width:${n}%"></div></div></div>`,
+          )
+          .join("");
+        $("#quiz").hidden = true;
+        $("#result").hidden = false;
+        $("#result").scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+        confetti();
+      };
+      $("#retry").onclick = () => {
+        $$("#questions input").forEach((i) => (i.checked = false));
+        $("#result").hidden = true;
+        $("#quiz").hidden = false;
+        $("#quiz").scrollIntoView();
+      };
+      $("#dlVibe").onclick = (e) =>
+        downloadCard($("#vibeCard"), "eid-vibe-card.png", e.currentTarget);
+
+      /* ========== স্পিনার ========== */
+      // প্রতিটি আইটেম: [চাকার লেখা, রং, লেখার রং, ইমোজি, ফলাফলের বার্তা]
+      const WHEELS = {
+        color: [
+          [
+            "পান্না সবুজ",
+            "#0f7a5a",
+            "#fff",
+            "💚",
+            "ক্লাসিক ঈদ লুক! সাথে সোনালি কানের দুল বা ঘড়ি।",
+          ],
+          [
+            "বেবি পিংক",
+            "#f4b9c4",
+            "#4d1f31",
+            "🌸",
+            "মিষ্টি লুক। মেহেদিতে ছোট ফুলের ডিজাইন দিন।",
+          ],
+          [
+            "সোনালি",
+            "#e3ac3f",
+            "#3a2a05",
+            "👑",
+            "আজ আপনিই চাঁদ! ভরাট হাতের মেহেদি মানাবে।",
+          ],
+          [
+            "রয়্যাল ব্লু",
+            "#244a9b",
+            "#fff",
+            "💙",
+            "ছবি উঠবে ফাটাফাটি। আরবি স্টাইলের মেহেদি ট্রাই করুন।",
+          ],
+          [
+            "টকটকে লাল",
+            "#c2283c",
+            "#fff",
+            "❤️",
+            "নজর কাড়বেই। মাঝে গোল টিক্কি মেহেদি, পুরোনো দিনের মতো।",
+          ],
+          [
+            "ল্যাভেন্ডার",
+            "#c9b6ea",
+            "#32204f",
+            "💜",
+            "শান্ত আর স্টাইলিশ। আঙুলে হালকা লতা ডিজাইন।",
+          ],
+          [
+            "অফ হোয়াইট",
+            "#fff3da",
+            "#3d2a05",
+            "🤍",
+            "এলিগ্যান্ট! শুধু বিরিয়ানি থেকে সাবধান।",
+          ],
+          [
+            "ম্যাজেন্টা",
+            "#a4246f",
+            "#fff",
+            "🩷",
+            "উৎসবের রং। মেহেদিতে ময়ূরের নকশা দিন।",
+          ],
+        ],
+        plan: [
+          ["বিরিয়ানি মিশন", "#0f7a5a", "#fff", "🍗", "আজ ক্যালরি গোনা নিষেধ!"],
+          [
+            "লম্বা ঘুম",
+            "#c9b6ea",
+            "#32204f",
+            "😴",
+            "ফোন সাইলেন্ট করুন, স্বপ্নে ঈদ মোবারক।",
+          ],
+          [
+            "মেহেদি নাইট",
+            "#c2283c",
+            "#fff",
+            "🌿",
+            "কোন মেহেদি হাতে নিন, আজ রাত জমবে।",
+          ],
+          [
+            "বন্ধুদের আড্ডা",
+            "#e3ac3f",
+            "#3a2a05",
+            "☕",
+            "গ্রুপ চ্যাটে এখনই নক দিন।",
+          ],
+          [
+            "রিকশায় ঘোরা",
+            "#244a9b",
+            "#fff",
+            "🛺",
+            "ফাঁকা রাস্তায় হাওয়া খেতে বেরিয়ে পড়ুন।",
+          ],
+          [
+            "সালামি অভিযান",
+            "#f4b9c4",
+            "#4d1f31",
+            "💰",
+            "সব মুরুব্বির বাসার লিস্ট বানান।",
+          ],
+          ["ছবি তোলা", "#a4246f", "#fff", "📸", "ফোনের স্টোরেজ আগে খালি করুন।"],
+          [
+            "ঈদের নাটক",
+            "#fff3da",
+            "#3d2a05",
+            "📺",
+            "রিমোট দখল করুন, সাথে এক বাটি সেমাই।",
+          ],
+        ],
+      };
+      const wheel = $("#wheel"),
+        ctx = wheel.getContext("2d");
+      let rotation = 0,
+        spinning = false;
+
+      function drawWheel() {
+        const items = WHEELS[checked("mode")],
+          c = 360,
+          seg = (Math.PI * 2) / items.length;
+        ctx.clearRect(0, 0, 720, 720);
+        items.forEach(([label, bg, fg], i) => {
+          const start = -Math.PI / 2 + i * seg;
+          ctx.beginPath();
+          ctx.moveTo(c, c);
+          ctx.arc(c, c, c, start, start + seg);
+          ctx.closePath();
+          ctx.fillStyle = bg;
+          ctx.fill();
+          ctx.strokeStyle = "#fffdf7";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+          ctx.save();
+          ctx.translate(c, c);
+          ctx.rotate(start + seg / 2);
+          ctx.fillStyle = fg;
+          ctx.font = '700 34px "Hind Siliguri", sans-serif';
+          ctx.textAlign = "right";
+          ctx.textBaseline = "middle";
+          ctx.fillText(label, c - 26, 0, 240);
+          ctx.restore();
+        });
+      }
+      $$('input[name="mode"]').forEach((r) => (r.onchange = drawWheel));
+
+      $("#spin").onclick = () => {
+        if (spinning) return;
+        spinning = true;
+        $("#spin").disabled = true;
+        $$('input[name="mode"]').forEach((r) => (r.disabled = true));
+        const items = WHEELS[checked("mode")],
+          size = 360 / items.length;
+        const win = Math.floor(Math.random() * items.length);
+        const landing = 360 - (win + 0.15 + Math.random() * 0.7) * size; // পয়েন্টার থাকে উপরে
+        rotation += 360 * 6 + ((landing - (rotation % 360) + 360) % 360);
+        wheel.style.transform = `rotate(${rotation}deg)`;
+        setTimeout(
+          () => {
+            spinning = false;
+            $("#spin").disabled = false;
+            $$('input[name="mode"]').forEach((r) => (r.disabled = false));
+            const [label, , , emoji, text] = items[win];
+            openModal({ emoji, title: label, text });
+            confetti();
+          },
+          reduced ? 100 : 4700,
+        );
+      };
+
+      /* ---------- কনফেটি (কোনো লাইব্রেরি ছাড়া) ---------- */
+      let confettiFrame;
+      function confetti() {
+        if (reduced) return;
+        const cv = $("#confetti"),
+          g = cv.getContext("2d");
+        cancelAnimationFrame(confettiFrame);
+        cv.width = innerWidth;
+        cv.height = innerHeight;
+        const colors = ["#e3ac3f", "#16795c", "#f4b9c4", "#c9b6ea", "#c2283c"];
+        const bits = Array.from({ length: 130 }, () => ({
+          x: Math.random() * cv.width,
+          y: -Math.random() * cv.height * 0.6,
+          vx: Math.random() * 3 - 1.5,
+          vy: 2 + Math.random() * 4,
+          r: Math.random() * 6.28,
+          s: 5 + Math.random() * 7,
+          c: colors[Math.floor(Math.random() * colors.length)],
+        }));
+        const start = performance.now();
+        (function tick(now) {
+          g.clearRect(0, 0, cv.width, cv.height);
+          if (now - start > 3000) return;
+          bits.forEach((b) => {
+            b.x += b.vx;
+            b.y += b.vy;
+            b.r += 0.12;
+            g.save();
+            g.translate(b.x, b.y);
+            g.rotate(b.r);
+            g.fillStyle = b.c;
+            g.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2);
+            g.restore();
+          });
+          confettiFrame = requestAnimationFrame(tick);
+        })(start);
+      }
+
+      /* ---------- শুরু ---------- */
+      renderSalami();
+      drawWheel();
+      // বাংলা ফন্ট লোড হলে চাকা আবার আঁকা
+      document.fonts.load('700 34px "Hind Siliguri"', "অআক").then(drawWheel);
+    </script>
+  </body>
+</html>
