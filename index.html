@@ -174,13 +174,16 @@ footer{text-align:center;color:var(--muted);padding:24px 12px 34px;font-size:.92
     <div class="field">
       <label for="relation">কার কাছে চাইছেন?</label>
       <select id="relation">
-        <option>দাদু</option><option>দাদি</option><option>নানু</option><option>নানি</option>
         <option>আব্বু</option><option>আম্মু</option>
         <option>ভাইয়া</option><option>আপু</option><option>দুলাভাই</option><option>ভাবি</option>
-        <option>মামা</option><option>চাচ্চু</option><option>খালামণি</option><option>বন্ধু</option><option>বস</option>
+        <option>মামা</option><option>চাচ্চু</option><option>খালামণি</option><option>ফুফু</option>
+        <option>শ্বশুর</option><option>শাশুড়ি</option>
+        <option>বন্ধু</option><option>বস</option>
         <option>জামাই</option><option>হবু জামাই</option><option>বউ</option><option>হবু বউ</option>
         <option>বয়ফ্রেন্ড</option><option>গার্লফ্রেন্ড</option>
+        <option value="custom">নিজে লিখি</option>
       </select>
+      <input class="more" type="text" id="customRelation" maxlength="30" placeholder="সম্পর্ক লিখুন (যেমন: দাদু, নানু, কাজিন)" aria-label="নিজের সম্পর্ক" hidden>
       <input class="more" type="text" id="receiver" maxlength="30" placeholder="তার নাম (না দিলেও চলবে)" aria-label="প্রাপকের নাম">
     </div>
     <fieldset class="field">
@@ -421,7 +424,7 @@ function salamiData(){
   return {
     sender: $('#sender').value.trim(),
     receiver: $('#receiver').value.trim(),
-    relation: $('#relation').value,
+    relation: $('#relation').value === 'custom' ? $('#customRelation').value.trim() : $('#relation').value,
     reason: $('#reason').value === 'custom' ? $('#customReason').value.trim() : $('#reason').value,
     wallet: $('#wallet').value,
     number: valid ? digits : '',
@@ -433,6 +436,7 @@ function renderSalami(){
   const d = salamiData();
   $('#custom').hidden = checked('amt') !== 'custom';
   $('#customReason').hidden = $('#reason').value !== 'custom';
+  $('#customRelation').hidden = $('#relation').value !== 'custom';
   $('#cTo').textContent = `প্রিয় ${d.relation}${d.receiver ? ' ' + d.receiver : ''},`;
   $('#cAmount').textContent = '৳\u00a0' + d.amount;
   $('#cReason').textContent = d.reason;
@@ -449,6 +453,7 @@ function salamiReady(){
   const d = salamiData();
   let target, msg;
   if (!d.sender) { target = $('#sender'); msg = 'আগে আপনার নাম লিখুন।'; }
+  else if (!d.relation) { target = $('#customRelation'); msg = 'কার কাছে চাইছেন, সম্পর্কটি লিখুন।'; }
   else if (d.amount === '???') { target = $('#custom'); msg = 'টাকার পরিমাণ লিখুন।'; }
   else if (!d.reason) { target = $('#customReason'); msg = 'সালামি দেওয়ার কারণটি লিখুন।'; }
   else if (d.badNumber) { target = $('#number'); msg = 'নম্বরটি ঠিক করুন, অথবা ফাঁকা রাখুন।'; $('#numError').hidden = false; }
