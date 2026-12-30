@@ -96,6 +96,11 @@ fieldset{border:0}
   background:var(--bg);color:var(--text);border-radius:26px;padding:10px;text-align:center}
 .card.pink{--bg:#fbdde3;--edge:#c2587a;--text:#4d1f31;--accent:#9d2f56;--panel:#fff0f3}
 .card.gold-t{--bg:#f6dc9b;--edge:#8a5a0b;--text:#3d2a05;--accent:#6d4300;--panel:#fdeec4}
+.card.midnight{--bg:#0f1a3c;--edge:#d8b25a;--text:#f7f2e4;--accent:#f2d287;--panel:#1b2955}
+.card.lavender{--bg:#e7ddf5;--edge:#7b4b87;--text:#35183f;--accent:#5c2167;--panel:#f5f0fc}
+#salamiCard{position:relative}
+.stamp{position:absolute;top:13px;right:13px;width:60px;height:60px;border-radius:50%;border:2px solid var(--edge);background:var(--bg);padding:3px;transform:rotate(12deg);color:var(--accent)}
+.stamp div{width:100%;height:100%;border-radius:50%;border:1px dashed var(--edge);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;font-size:12px;line-height:15px}
 .arch{border:2px solid var(--edge);border-radius:180px 180px 18px 18px;padding:28px 16px 14px;overflow:hidden;overflow-wrap:anywhere}
 .crescent{width:44px;height:44px;margin:0 auto;position:relative;border-radius:50%;background:var(--accent)}
 .crescent span{position:absolute;left:13px;top:-5px;width:40px;height:40px;border-radius:50%;background:var(--bg)}
@@ -106,6 +111,12 @@ fieldset{border:0}
 .card .pay{border:1.5px dashed var(--edge);border-radius:12px;padding:6px;font-weight:700;margin-bottom:10px}
 .card .from{font-size:1.05rem}
 .card .credit{font-size:.78rem;margin-top:12px;padding-top:8px;border-top:1px solid var(--edge)}
+
+.label-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.label-row label{margin:0}
+.dice{border:1.5px solid var(--gold);background:var(--cream);border-radius:99px;padding:3px 12px;font-size:.88rem;font-weight:600;white-space:nowrap}
+.dice:active{transform:scale(.95)}
+.mute{position:absolute;top:0;right:0;z-index:3;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);font-size:1.1rem}
 
 /* ---------- কুইজ ---------- */
 .q{margin-bottom:18px}
@@ -197,7 +208,10 @@ footer{text-align:center;color:var(--muted);padding:24px 12px 34px;font-size:.92
       <input class="more" type="text" id="custom" inputmode="numeric" maxlength="7" placeholder="টাকার পরিমাণ লিখুন" aria-label="টাকার পরিমাণ" hidden>
     </fieldset>
     <div class="field">
-      <label for="reason">কেন দিতে হবে?</label>
+      <div class="label-row">
+        <label for="reason">কেন দিতে হবে?</label>
+        <button type="button" class="dice" id="dice">🎲 মজার কারণ</button>
+      </div>
       <select id="reason">
         <option>পড়াশোনার চাপ বেশি, মন ভালো করতে সালামি লাগবে।</option>
         <option>এবার তো ভালোই বোনাস পেয়েছেন!</option>
@@ -226,12 +240,15 @@ footer{text-align:center;color:var(--muted);padding:24px 12px 34px;font-size:.92
         <label><input type="radio" name="theme" value="" checked><span>🟢 রয়্যাল গ্রিন</span></label>
         <label><input type="radio" name="theme" value="pink"><span>🌸 প্যাস্টেল পিংক</span></label>
         <label><input type="radio" name="theme" value="gold-t"><span>🟡 ওয়ার্ম গোল্ড</span></label>
+        <label><input type="radio" name="theme" value="midnight"><span>🌌 মিডনাইট ব্লু</span></label>
+        <label><input type="radio" name="theme" value="lavender"><span>💜 ল্যাভেন্ডার</span></label>
       </div>
     </fieldset>
   </form>
 
   <div class="card-wrap">
     <div class="card" id="salamiCard">
+      <div class="stamp"><div><span>পাওনা</span><span>২০২৭</span></div></div>
       <div class="arch">
         <div class="crescent" aria-hidden="true"><span></span></div>
         <div class="title">ঈদ মোবারক!</div>
@@ -295,6 +312,7 @@ footer{text-align:center;color:var(--muted);padding:24px 12px 34px;font-size:.92
     <label><input type="radio" name="mode" value="plan"><span>🎉 ঈদের প্ল্যান</span></label>
   </div>
   <div class="wheel-area">
+    <button type="button" class="mute" id="mute"></button>
     <div class="pointer"></div>
     <div class="wheel-ring"><canvas id="wheel" width="720" height="720" role="img" aria-label="ঘূর্ণায়মান চাকা"></canvas></div>
     <div class="hub" aria-hidden="true">🌙</div>
@@ -466,6 +484,15 @@ $('#dlSalami').onclick = e => {
   if (salamiReady()) downloadCard($('#salamiCard'), 'eid-salami-card.png', e.currentTarget);
 };
 
+$('#dice').onclick = () => {
+  const select = $('#reason');
+  // "মিস করেন?" কারণটি শুধু এক্সের জন্য, আব্বু বা শ্বশুরকে যেন না যায়
+  const isEx = $('#relation').value === 'এক্স';
+  const choices = [...select.options].filter(o => o.value !== 'custom' && !o.selected && (isEx || !o.text.includes('মিস করেন')));
+  select.value = choices[Math.floor(Math.random() * choices.length)].value;
+  renderSalami();
+};
+
 async function copyText(text){
   try{ await navigator.clipboard.writeText(text); return true; }
   catch{
@@ -594,8 +621,56 @@ function drawWheel(){
 }
 $$('input[name="mode"]').forEach(r => r.onchange = drawWheel);
 
+/* ---------- সাউন্ড (Web Audio API, কোনো অডিও ফাইল নেই) ---------- */
+let audio, muted = false;
+try{ muted = localStorage.getItem('eidMuted') === '1'; }catch{}
+function initAudio(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try{ audio = audio || new AC(); if (audio.state !== 'running') audio.resume(); }catch{}
+}
+function beep(freq, delay, length, volume, type = 'sine'){
+  if (muted || !audio) return;
+  const t = audio.currentTime + delay, osc = audio.createOscillator(), gain = audio.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  gain.gain.setValueAtTime(volume, t);
+  gain.gain.exponentialRampToValueAtTime(.0001, t + length);
+  osc.connect(gain); gain.connect(audio.destination);
+  osc.start(t); osc.stop(t + length);
+}
+const tick = () => beep(1100, 0, .035, .05, 'triangle');
+const chime = () => [523, 659, 784, 1047].forEach((f, i) => beep(f, i * .11, .5, .09));
+
+/* চাকার আসল কোণ পড়ে, প্রতিটি ঘর পার হলে একবার টিক */
+function followTicks(size){
+  let last = null;
+  (function frame(){
+    if (!spinning) return;
+    const m = getComputedStyle(wheel).transform.match(/matrix\(([^)]+)\)/);
+    if (m) {
+      const [a, b] = m[1].split(',').map(Number);
+      const slot = Math.floor(((Math.atan2(b, a) * 180 / Math.PI + 360) % 360) / size);
+      if (last !== null && slot !== last) tick();
+      last = slot;
+    }
+    requestAnimationFrame(frame);
+  })();
+}
+function showMute(){
+  $('#mute').textContent = muted ? '🔇' : '🔊';
+  $('#mute').setAttribute('aria-label', muted ? 'সাউন্ড চালু করুন' : 'সাউন্ড বন্ধ করুন');
+}
+$('#mute').onclick = () => {
+  muted = !muted;
+  try{ localStorage.setItem('eidMuted', muted ? '1' : '0'); }catch{}
+  showMute();
+  if (!muted) { initAudio(); tick(); }
+};
+showMute();
+
 $('#spin').onclick = () => {
   if (spinning) return;
+  initAudio();
   spinning = true;
   $('#spin').disabled = true;
   $$('input[name="mode"]').forEach(r => r.disabled = true);
@@ -604,12 +679,14 @@ $('#spin').onclick = () => {
   const landing = 360 - (win + .15 + Math.random() * .7) * size;   // পয়েন্টার থাকে উপরে
   rotation += 360 * 6 + ((landing - rotation % 360) + 360) % 360;
   wheel.style.transform = `rotate(${rotation}deg)`;
+  if (!reduced) followTicks(size);
   setTimeout(() => {
     spinning = false;
     $('#spin').disabled = false;
     $$('input[name="mode"]').forEach(r => r.disabled = false);
     const [label, , , emoji, text] = items[win];
     openModal({emoji, title: label, text});
+    chime();
     confetti();
   }, reduced ? 100 : 4700);
 };
